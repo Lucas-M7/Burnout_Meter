@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\BurnoutMeter.Application\BurnoutMeter.Application.csproj" />
+    <ProjectReference Include="..\BurnoutMeter.Domain\BurnoutMeter.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
