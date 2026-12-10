@@ -12,7 +12,7 @@ Aplicação web full stack que calcula um "Índice de Caos / Sobrevivência" (0 
 
 ---
 
-## Fase 0: Fundação do repositório
+## Fase 0: Fundação do repositório [X]
 **Entregas**
 - Repo Git, `.gitignore` (dotnet + node), `.editorconfig`, `README` inicial
 - Estrutura `/backend`, `/frontend`, `/docs`
@@ -21,7 +21,7 @@ Aplicação web full stack que calcula um "Índice de Caos / Sobrevivência" (0 
 
 **Conclusão:** `docker compose up -d db` sobe o Postgres saudável e a conexão funciona via `psql` no container.
 
-## Fase 1: Esqueleto do backend
+## Fase 1: Esqueleto do backend [X]
 **Entregas**
 - Solution com `Domain`, `Application`, `Infrastructure`, `Api` e `Tests` (xUnit), referências corretas (Domain não depende de ninguém)
 - Controllers, endpoint `/health`, OpenAPI/Swagger
