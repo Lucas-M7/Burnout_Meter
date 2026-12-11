@@ -29,7 +29,7 @@ Aplicação web full stack que calcula um "Índice de Caos / Sobrevivência" (0 
 
 **Conclusão:** `dotnet build` e `dotnet test` passam e `/health` responde 200.
 
-## Fase 2: Motor do Índice de Caos (Domain, TDD)
+## Fase 2: Motor do Índice de Caos (Domain, TDD) [X]
 **Entregas**
 - Contratos: `DailyCheckIn` (horas de sono, desgaste de trabalho, desgaste de deslocamento, compromissos fixos, blocos desejados), `ChaosResult` (índice 0–100, faixa/nível, fatores que mais pesaram)
 - Regras documentadas em `/docs/chaos-formula.md` (pesos, limites, faixas: tranquilo, apertado, caos, sobrevivência)
