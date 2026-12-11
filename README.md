@@ -76,8 +76,8 @@ docker compose down -v      # apaga os dados
 O plano completo, dividido em fases, está em [docs/ROADMAP.md](docs/ROADMAP.md).
 
 - [x] Fase 0: Fundação do repositório
-- [ ] Fase 1: Esqueleto do backend
-- [ ] Fase 2: Motor do Índice de Caos
+- [x] Fase 1: Esqueleto do backend
+- [x] Fase 2: Motor do Índice de Caos
 - [ ] Fase 3: Recomendador de ordem e horário
 - [ ] Fase 4: Persistência
 - [ ] Fase 5: Casos de uso e API REST
