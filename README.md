@@ -207,3 +207,9 @@ camadas, troca de provedor) precisam de um **ADR**.
 ### Conduta
 
 Seja respeitoso e construtivo em issues e PRs. Críticas são sobre o código, não sobre as pessoas.
+
+## Licença
+
+Distribuído sob a licença [MIT](LICENSE).
+
+Ao contribuir, você concorda que sua contribuição será licenciada sob os mesmos termos.
