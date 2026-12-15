@@ -120,8 +120,8 @@ como rodar o projeto, qual fluxo seguir e quais regras de arquitetura valem aqui
 
 ```bash
 # 1. Fork e clone
-git clone https://github.com/<seu-usuario>/burnoutmeter.git
-cd burnoutmeter
+git clone https://github.com/<seu-usuario>/Burnout_Meter.git
+cd Burnout_Meter
 
 # 2. Variáveis de ambiente (o .env fica fora do Git)
 cp .env.example .env        # edite POSTGRES_PASSWORD
