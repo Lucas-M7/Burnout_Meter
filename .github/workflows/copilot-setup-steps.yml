@@ -1,0 +1,33 @@
+name: "Copilot Setup Steps"
+
+# Ambiente em que o Copilot cloud agent trabalha neste repositório.
+# O job DEVE se chamar "copilot-setup-steps" e este arquivo precisa estar na branch padrão (main).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET (versão do global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: backend/global.json
+
+      - name: Restore
+        run: dotnet restore backend/BurnoutMeter.sln
+
+      - name: Build (aquece o cache e valida o ambiente)
+        run: dotnet build backend/BurnoutMeter.sln --no-restore
