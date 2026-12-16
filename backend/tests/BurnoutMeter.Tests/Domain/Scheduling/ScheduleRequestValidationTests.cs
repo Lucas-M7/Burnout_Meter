@@ -1,4 +1,3 @@
-using BurnoutMeter.Domain.Chaos;
 using BurnoutMeter.Domain.Common;
 using BurnoutMeter.Domain.Scheduling;
 

@@ -1,4 +1,4 @@
-namespace BurnoutMeter.Domain.Chaos;
+namespace BurnoutMeter.Domain.Common;
 
 public enum DesiredBlockKind
 {
