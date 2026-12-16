@@ -11,7 +11,7 @@
 - **Não entra:** persistência (Fase 4), DTOs e controllers (Fase 5), texto de justificativa (Fase 6, IA).
 - **Pureza:** sem pacotes NuGet, sem I/O, sem `DateTime`, sem `System.Random`. Mesma entrada, mesma agenda.
 - **Independência do Índice de Caos:** o scheduler NÃO usa `ChaosCalculator` nem `ChaosResult`.
-  A única dependência permitida de `Chaos` é o enum `DesiredBlockKind` (D24).
+- **Scheduling não referencia Chaos:** DesiredBlockKind fica em Domain/Common (D24 revisada).
 - **Discrepância assumida:** o Índice usa sono de referência fixo (480 min); o scheduler usa a janela
   real de acordado. Os "minutos livres" dos dois módulos podem diferir. Isso é intencional.
 - O tempo é medido em **minutos desde 00:00**, intervalos semiabertos `[início, fim)`.
@@ -29,7 +29,7 @@
 | D21 | Tabela de afinidade `Kind x DayPart` na política |
 | D22 | Bloco que não cabe não é dividido nem forçado: vai para `Unscheduled` |
 | D23 | Conflitos na entrada são rejeitados com `DomainValidationException` |
-| D24 | Reuso de `DesiredBlockKind` do módulo `Chaos` (dependência `Scheduling -> Chaos`, só o enum) |
+| D24 | DesiredBlockKind movido para Domain/Common (shared kernel); Scheduling não depende de Chaos |
 | D25 | Justificativa = só fatos estruturados (`PlacementFacts`); a redação é da IA na Fase 6 |
 
 ## 3. Estrutura de arquivos (um tipo público por arquivo)
@@ -81,7 +81,7 @@ SchedulableBlock(string Id, DesiredBlockKind Kind, int DurationMinutes, BlockPri
 ScheduleRequest(TimeWindow AwakeWindow, IReadOnlyList<BusyInterval> Busy, IReadOnlyList<SchedulableBlock> Blocks)
 ```
 
-`DesiredBlockKind` vem de `BurnoutMeter.Domain.Chaos` (Study, Workout, Other).
+`DesiredBlockKind` vem de `BurnoutMeter.Domain.Common` (Study, Workout, Other).
 
 Invariantes de `ScheduleRequest`:
 - `AwakeWindow.DurationMinutes >= 60`.
@@ -270,7 +270,7 @@ O ROADMAP é atualizado manualmente pelo mantenedor depois do merge.
 - `dotnet build backend/BurnoutMeter.sln` sem warnings e `dotnet test backend/BurnoutMeter.sln` verde
   (os 129 testes anteriores continuam passando).
 - `BurnoutMeter.Domain` sem nenhum `PackageReference`; sem `DateTime`, `Random` ou I/O em `Scheduling`.
-- `Scheduling` referencia de `Chaos` somente `DesiredBlockKind`.
+- `Scheduling` não referencia o namespace `Chaos`.
 - Exemplo de sanidade (seção 7) reproduzido exatamente.
 - Um commit por passo, com as mensagens da seção 9.
 

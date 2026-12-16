@@ -1,4 +1,5 @@
 using BurnoutMeter.Domain.Chaos;
+using BurnoutMeter.Domain.Common;
 
 namespace BurnoutMeter.Tests.Domain.Chaos;
 
