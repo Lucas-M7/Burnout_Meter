@@ -34,6 +34,10 @@ validação do Domain e documentação: português do Brasil.
 - SOLID, Clean Code e DDD: classes coesas, nomes que revelam intenção, regras de negócio no
   Domain (não em controllers nem em infraestrutura). Evitar antipadrões (anemic model,
   god class, primitive obsession onde um tipo do domínio já existe).
+  - Validações extensas ficam em métodos privados nomeados pela regra (ex.: EnsureNoOverlap). Evite
+  construtores e métodos longos ou com aninhamento profundo.
+- Tipos compartilhados entre módulos do Domain ficam em Domain/Common. Um módulo do Domain
+  não referencia outro módulo.
 
 ## Comandos
 - Build: dotnet build backend/BurnoutMeter.sln
